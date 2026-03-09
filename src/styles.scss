@@ -1,0 +1,77 @@
+:root {
+  --primary-color: #17a2b8;
+  --secondary-color: #6c757d;
+  --bg-color: #f8f9fa;
+  --sidebar-w: 240px;
+  --navbar-h: 60px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.content-area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.navbar {
+  height: var(--navbar-h);
+  background: white;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  z-index: 100;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: #343a40;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #4b545c;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links li a {
+  display: block;
+  padding: 15px 20px;
+  color: #c2c7d0;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-left: 4px solid var(--primary-color);
+}
