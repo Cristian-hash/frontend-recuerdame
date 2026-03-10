@@ -1,1 +1,36 @@
-<p>purchases works!</p>
+<div class="purchases-container">
+    <h2>Registro de Compras y Validación de OV</h2>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Órdenes de Venta Pendientes</h3>
+            <p class="subtitle">Las filas en rojo indican que faltan observaciones del vendedor.</p>
+        </div>
+
+        <table class="ov-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Monto</th>
+                    <th>Observaciones</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let ov of ordersOfSale" [class.danger-row]="!ov.observations">
+                    <td>{{ ov.id }}</td>
+                    <td>{{ ov.client }}</td>
+                    <td>{{ ov.amount | currency:'PEN':'symbol':'1.2-2' }}</td>
+                    <td>
+                        <span *ngIf="ov.observations">{{ ov.observations }}</span>
+                        <span *ngIf="!ov.observations" class="badge-danger">Faltan Observaciones</span>
+                    </td>
+                    <td>
+                        <button class="btn-primary">Revisar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
